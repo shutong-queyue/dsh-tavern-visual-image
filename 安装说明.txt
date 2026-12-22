@@ -1,0 +1,45 @@
+视觉生图 dsh-tavern-visual-image　安装说明
+版本 3.0.8　·　2026-12-22
+────────────────────────────────────────────
+
+一、这是个什么
+  给酒馆剧情配图的插件：按「这一句谁在台上」出图（公共名单 + 人物库外貌），
+  支持 ComfyUI、NovelAI、OpenAI Images、Gemini 等渠道。不装视觉小说也能单独用。
+
+二、装（两种方式，任选一种）
+  A. 从 GitHub 装（推荐，以后能一键更新）
+     设置 → DSH Tavern → 插件 → 粘贴仓库地址：
+       https://github.com/shutong-queyue/dsh-tavern-visual-image
+     装完完全退出 DSH 重开。以后同一页提示新版本，点「更新」即可（只换代码，不动数据）。
+  B. 手动放文件夹 / 上传 ZIP
+     1. 把整个 dsh-tavern-visual-image 文件夹，放进：
+          C:\Users\<你的用户名>\.dsh\profile-data\tavern\data\plugins\
+        放完应该是：
+          ...\plugins\dsh-tavern-visual-image\package.json
+          ...\plugins\dsh-tavern-visual-image\lib\index.js
+          ...\plugins\dsh-tavern-visual-image\client.js
+        ※ 文件夹名字必须是 dsh-tavern-visual-image，别改名，也别和上游同名的 dsh-tavern-image 装混。
+        也可以下载 Release 里的 dsh-tavern-visual-image-3.0.8.zip，在插件页「上传 ZIP」装。
+     2. 完全退出 DSH（托盘 / 任务管理器里也确认关掉了），再重新打开。
+     3. 左侧栏底部会出现 🎨 视觉生图；设置页多一页「设置 → 视觉生图」。
+        （入口文件 .tavern-entry.mjs / .tavern-status.json 由宿主首次扫描时自动生成，包里不带。）
+
+三、用户数据住在哪（不在插件文件夹里）
+  data\tavern-image\ ：设置、世界书、工作流、出图记录、缓存、备份、日志，还有 data\cast-profiles\
+  （全局人物库 + 每局新建的档）。本包不带任何配置/密钥/记录，第一次运行自动建目录。
+  覆盖更新插件文件夹不会丢这些数据。
+
+四、第一次用之前
+  1. 设置 → 视觉生图：选渠道（ComfyUI / NovelAI / OpenAI Images / Gemini 等），填地址与密钥。
+     用 ComfyUI 的要先起好 ComfyUI，并在控制台 → 画风/工作流里导入你的工作流。
+  2. 控制台 → 人物库：填角色的外貌字段（face / hair / bodySFW / lowerSFW 等，以人物库里那张表为准）。
+  3. 生图：正文消息下方点 🎨 手动生图；也可在控制台里「试一张」。
+  4. 控制台「关于与更新」页有更新日志、系列插件（视觉小说 / 酒馆配音）与数据位置说明。
+
+五、包里带什么 / 不带什么
+  【带】插件程序文件（装好后自动加载） / console.html / package.json / README.md / LICENSE /
+        CHANGELOG.md / 内置规则与世界书示例 / 本说明
+  【故意不带】运行时诊断日志、.tavern-entry*.mjs / .tavern-status.json（宿主自动生成）、data\ 下任何运行数据
+
+六、在线更新
+  更新来源指向本仓库；在控制台「关于与更新」页可一键检查并更新。
