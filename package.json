@@ -1,0 +1,58 @@
+{
+  "name": "dsh-tavern-visual-image",
+  "version": "3.1.0",
+  "title": "视觉生图",
+  "description": "酒馆剧情配图插件：按「这一句谁在台上」出图，支持 ComfyUI、NovelAI、OpenAI Images、Gemini 等渠道。",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "console.html",
+    "design-rules.md",
+    "世界书-通用生图规则.json",
+    "workflows/.gitkeep",
+    "scripts/Package-DshTavernImage.ps1",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "dsh-tavern-plugin"
+      ]
+    },
+    "compatibility": {
+      "dsh": ">=0.1.0-rc.8 <0.3.0",
+      "tavernApiVersion": 3
+    }
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-tavern",
+    "comfyui",
+    "stable-diffusion",
+    "text-to-image",
+    "tavern",
+    "plugin"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shutong-queyue/dsh-tavern-visual-image.git"
+  },
+  "homepage": "https://github.com/shutong-queyue/dsh-tavern-visual-image#readme",
+  "bugs": {
+    "url": "https://github.com/shutong-queyue/dsh-tavern-visual-image/issues"
+  },
+  "author": "shutong-queyue"
+}
