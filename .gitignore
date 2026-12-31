@@ -1,0 +1,35 @@
+# 用户数据一律不进仓库。1.0.0 起它们都住在
+# %USERPROFILE%\.dsh\profile-data\tavern\data\tavern-image\ ，插件文件夹里只留代码。
+# 这份文件是给「以后自己发版」用的保险：git add . 不会把配置（含 API 密钥）传上去。
+node_modules/
+
+# 设置与记录
+/config.json
+/worldbook.json
+/jobs-store.json
+/plans-store.json
+/definitions.json
+/characters.json
+
+# 目录型数据
+worldbooks/
+cache/
+backups/
+diagnostics/
+diagnostics.json
+logs/
+
+# 诊断与临时文件
+bridge-diag.jsonl
+client-diag.jsonl
+last-turn-text.txt
+*.tmp
+*.bak
+*.bak-*
+
+# 工作流是用户自己导入的，但目录要留着
+workflows/*
+!workflows/.gitkeep
+
+# 安装包产物
+dsh-tavern-image-install.zip
